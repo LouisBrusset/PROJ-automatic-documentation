@@ -1,1 +1,10 @@
+# Ignore virtual environment folder
 .venv/
+
+# Ignore reports
+internship_report_and_presentation/
+
+# LaTeX build files: ignore generated files in the latex build folder
+# but allow PDF outputs and the per-folder .gitignore itself to be tracked.
+docs/build/latex/
+#!docs/build/latex/*.pdf
