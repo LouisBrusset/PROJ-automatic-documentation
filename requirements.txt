@@ -1,0 +1,8 @@
+sphinx>=4.0
+# Add other Python documentation dependencies here if required (e.g. myst-parser, recommonmark)
+# For example:
+myst-parser>=0.15.2
+sphinx_rtd_theme>=1.0.0
+#sphinx-pdf-generate>=0.1.5
+#pip install linkify-it-py>=1.0.0
+

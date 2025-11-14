@@ -19,6 +19,7 @@ extensions = [
     'sphinx.ext.napoleon',  # support for Google and NumPy style docstrings
     'sphinx.ext.viewcode',  # add links to highlighted source code
     'myst_parser',          # support for Markdown files
+    #"sphinx_pdf_generate",  # generate PDF output
 ]
 
 myst_enable_extensions = [
@@ -37,3 +38,10 @@ master_doc = 'index'    # Set the master document to index.rst or index.md
 
 html_theme = 'sphinx_rtd_theme'
 html_static_path = ['_static']
+
+
+latex_engine = 'pdflatex'
+latex_elements = {
+    'papersize': 'a4paper',
+    'pointsize': '10pt',
+}
