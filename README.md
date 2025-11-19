@@ -32,7 +32,7 @@ Recommended installation steps (Windows / PowerShell)
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+source .venv/Script/activate
 ```
 
 3. Install Python dependencies (from project root):

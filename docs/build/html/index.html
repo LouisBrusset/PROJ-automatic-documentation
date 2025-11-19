@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Documentation de mon Projet - Bilan des 6 derniers mois &mdash; Internship-roadmap-Louis-Brusset 0.1 documentation</title>
+  <title>Summary of work and implementation - Louis Brusset’s Internship &mdash; Internship-roadmap-Louis-Brusset 0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
 
@@ -42,17 +42,31 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <!-- Local TOC -->
               <div class="local-toc"><ul>
-<li><a class="reference internal" href="#">Documentation de mon Projet - Bilan des 6 derniers mois</a><ul>
-<li><a class="reference internal" href="#contexte-du-projet">📋 Contexte du Projet</a><ul>
-<li><a class="reference internal" href="#objectifs-initiaux">Objectifs initiaux</a></li>
-<li><a class="reference internal" href="#perimetre">Périmètre</a></li>
+<li><a class="reference internal" href="#">Summary of work and implementation - Louis Brusset’s Internship</a><ul>
+<li><a class="reference internal" href="#short-introduction">1. Short introduction</a></li>
+<li><a class="reference internal" href="#table-of-contents">2. Table of contents</a></li>
+<li><a class="reference internal" href="#overview-of-how-it-works">3. Overview of how it works</a><ul>
+<li><a class="reference internal" href="#a-different-repositories">A. Different repositories</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#travaux-realises">🚀 Travaux Réalisés</a><ul>
-<li><a class="reference internal" href="#phase-1-analyse-et-conception-mois-1-2">Phase 1 : Analyse et Conception (Mois 1-2)</a></li>
-<li><a class="reference internal" href="#phase-2-developpement-mois-3-5">Phase 2 : Développement (Mois 3-5)</a></li>
+<li><a class="reference internal" href="#b-code-organization">B. Code organization</a></li>
+<li><a class="reference internal" href="#c-environment-setup">C. Environment setup</a><ul>
+<li><a class="reference internal" href="#d-running-the-code">D. Running the code</a><ul>
+<li><a class="reference internal" href="#jupyter-notebooks">Jupyter Notebooks</a></li>
+<li><a class="reference internal" href="#python-scripts">Python scripts</a></li>
 </ul>
 </li>
+</ul>
+</li>
+<li><a class="reference internal" href="#use-by-repository-and-content">4. Use by repository and content</a></li>
+<li><a class="reference internal" href="#further-ideas-and-improvements">5. Further ideas and improvements</a><ul>
+<li><a class="reference internal" href="#short-term-improvements">Short-term improvements:</a></li>
+<li><a class="reference internal" href="#long-term-research-directions">Long-term research directions:</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#license">6. License</a></li>
+<li><a class="reference internal" href="#author">7. Author</a></li>
+<li><a class="reference internal" href="#acknowledgments">8. Acknowledgments</a></li>
 </ul>
 </li>
 </ul>
@@ -71,7 +85,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Documentation de mon Projet - Bilan des 6 derniers mois</li>
+      <li class="breadcrumb-item active">Summary of work and implementation - Louis Brusset’s Internship</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/index.md.txt" rel="nofollow"> View page source</a>
       </li>
@@ -81,44 +95,203 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="documentation-de-mon-projet-bilan-des-6-derniers-mois">
-<h1>Documentation de mon Projet - Bilan des 6 derniers mois<a class="headerlink" href="#documentation-de-mon-projet-bilan-des-6-derniers-mois" title="Link to this heading"></a></h1>
-<p><em>Dernière mise à jour : {date}</em></p>
-<section id="contexte-du-projet">
-<h2>📋 Contexte du Projet<a class="headerlink" href="#contexte-du-projet" title="Link to this heading"></a></h2>
-<section id="objectifs-initiaux">
-<h3>Objectifs initiaux<a class="headerlink" href="#objectifs-initiaux" title="Link to this heading"></a></h3>
+  <section id="summary-of-work-and-implementation-louis-brusset-s-internship">
+<h1>Summary of work and implementation - Louis Brusset’s Internship<a class="headerlink" href="#summary-of-work-and-implementation-louis-brusset-s-internship" title="Link to this heading"></a></h1>
+<p>Last updated: {17/11/2025}</p>
+<p>Author: {Louis Brusset}</p>
+<section id="short-introduction">
+<h2>1. Short introduction<a class="headerlink" href="#short-introduction" title="Link to this heading"></a></h2>
+<p>This work was carried out during a six-month internship in the Plasma Modeling &amp; Analysis section at ITER between May 19, 2025, and November 14, 2025.
+The goal was to open up avenues and ideas for restoring the physical parameters of a complex system using machine learning algorithms.</p>
+<p>To do this, here is a presentation of the implemented code with instructions on how to use it and comments on its meaning and potential for improvement.</p>
+</section>
+<section id="table-of-contents">
+<h2>2. Table of contents<a class="headerlink" href="#table-of-contents" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="#short-introduction"><span class="xref myst">Short introduction</span></a></p></li>
+<li><p><a class="reference internal" href="#table-of-contents"><span class="xref myst">Table of contents</span></a></p></li>
+<li><p><a class="reference internal" href="#overview-of-how-it-works"><span class="xref myst">Overview of how it works</span></a></p></li>
+<li><p><a class="reference internal" href="#use-by-repository-and-content"><span class="xref myst">Use by repository and content</span></a></p></li>
+<li><p><a class="reference internal" href="#further-ideas-and-improvements"><span class="xref myst">Further ideas and improvements</span></a></p></li>
+<li><p><a class="reference internal" href="#license"><span class="xref myst">License</span></a></p></li>
+<li><p><a class="reference internal" href="#author"><span class="xref myst">Author</span></a></p></li>
+<li><p><a class="reference internal" href="#acknowledgments"><span class="xref myst">Acknowledgments</span></a></p></li>
+</ol>
+</section>
+<section id="overview-of-how-it-works">
+<h2>3. Overview of how it works<a class="headerlink" href="#overview-of-how-it-works" title="Link to this heading"></a></h2>
+<section id="a-different-repositories">
+<h3>A. Different repositories<a class="headerlink" href="#a-different-repositories" title="Link to this heading"></a></h3>
+<p>All the code developed during this internship is organized into six different repositories on <a class="reference external" href="https://github.com/LouisBrusset/">GitHub</a>. Below is a brief overview of each repository and its purpose. The list has been ordered by creation date:</p>
+<ul>
+<li><p><a class="reference external" href="https://github.com/LouisBrusset/ITER-data-science-challenges">ITER-data-science-challenges</a></p>
+<p>This first is not linked with the project but contains some answers to data science challenges that were useful to get started.</p>
+</li>
+<li><p><a class="reference external" href="https://github.com/LouisBrusset/ITER-pendulum-physics-autoencoder">ITER-pendulum-physics-autoencoder</a></p>
+<p>This one tries to explore some way to use autoencoders to learn physical parameters on a simple pendulum dataset.</p>
+</li>
+<li><p><a class="reference external" href="https://github.com/LouisBrusset/ITER-magnetics-diagnostic-analysis">ITER-magnetics-diagnostic-analysis</a></p>
+<p>This one was the begining of the main project, exploring magnetics diagnostics data from tokamaks and try to implemente MSCRED, SciNet, Iterative VAE architectures.</p>
+</li>
+<li><p><a class="reference external" href="https://github.com/LouisBrusset/ITER-physical-parameters-with-SciNet">ITER-physical-parameters-with-SciNet</a></p>
+<p>This one aims to leverage the SciNet architecture to predict physical parameters from the processed diagnostic data (magnetics + pendulum).</p>
+</li>
+<li><p><a class="reference external" href="https://github.com/LouisBrusset/ITER-transformers-for-tokamak-timeseries">ITER-transformers-for-tokamak-timeseries</a></p>
+<p>This one explores transformer architectures for tokamak timeseries data, with some experiments on masked modeling and forecasting (mainly pendulum).</p>
+</li>
+<li><p><a class="reference external" href="https://github.com/LouisBrusset/ITER-autoencoder-for-labelling">ITER-autoencoder-for-labelling</a></p>
+<p>This last repo focuses on the creation of a GUI with FastAPI to label timeseries data using an autoencoder for anomaly detection.</p>
+</li>
+</ul>
+</section>
+</section>
+<section id="b-code-organization">
+<h2>B. Code organization<a class="headerlink" href="#b-code-organization" title="Link to this heading"></a></h2>
+<p>The code in the two first repositories is organised in notebooks, while the code in the other repositories is mainly organised in scripts and modules. Each repository contains a README file with more detailed instructions on how to run the code and reproduce the results.</p>
+</section>
+<section id="c-environment-setup">
+<h2>C. Environment setup<a class="headerlink" href="#c-environment-setup" title="Link to this heading"></a></h2>
+<p>To ensure reproductibility, each repository rely on a different Python virtual environment. The recommended way to set up the environment is to use <code class="docutils literal notranslate"><span class="pre">uv</span></code> and to install the dependencies listed in the <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> files.</p>
+<p>Here is a general outline of the steps to set up the environment for each repository:</p>
+<ol class="arabic">
+<li><p>Install Python 3.11 (recomended) from <a class="reference external" href="https://www.python.org/downloads/release/python-31114/">python.org</a>.</p>
+<p>And isntall <code class="docutils literal notranslate"><span class="pre">uv</span></code> if you don’t have it yet:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
+pip<span class="w"> </span>install<span class="w"> </span>pipx
+pipx<span class="w"> </span>ensurepath
+pipx<span class="w"> </span>install<span class="w"> </span>uv
+
+pipx<span class="w"> </span>--version
+uv<span class="w"> </span>--version
+</pre></div>
+</div>
+<p>NB: Python 3.11 is recommended to ensure compatibility with all dependencies used in the repositories (e.g. PyTorch).</p>
+</li>
+<li><p>Clone the repository from GitHub into your local machine:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>&lt;desired_parent_folder&gt;
+git<span class="w"> </span>clone<span class="w"> </span>&lt;repository_url&gt;
+</pre></div>
+</div>
+</li>
+<li><p>Create and activate a virtual environment using <code class="docutils literal notranslate"><span class="pre">uv</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.11
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">   </span><span class="c1"># macOS/Linux</span>
+<span class="nb">source</span><span class="w"> </span>.venv/Scripts/activate<span class="w">  </span><span class="c1"># Bash on Windows</span>
+.venv<span class="se">\S</span>cripts<span class="se">\A</span>ctivate.ps1<span class="w">  </span><span class="c1"># PowerShell on Windows</span>
+</pre></div>
+</div>
+</li>
+<li><p>Install the dependencies using <code class="docutils literal notranslate"><span class="pre">uv</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</pre></div>
+</div>
+</li>
+<li><p>(Optional) Install the dev dependencies:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.<span class="o">[</span>dev<span class="o">]</span>
+</pre></div>
+</div>
+<p>To perform development actions or run tests.</p>
+</li>
+</ol>
+<section id="d-running-the-code">
+<h3>D. Running the code<a class="headerlink" href="#d-running-the-code" title="Link to this heading"></a></h3>
+<section id="jupyter-notebooks">
+<h4>Jupyter Notebooks<a class="headerlink" href="#jupyter-notebooks" title="Link to this heading"></a></h4>
+<p>If you want to run the notebooks, you can start Jupyter Lab or Jupyter Notebook from the activated virtual environment or download the corresponding module in VSCode.</p>
+</section>
+<section id="python-scripts">
+<h4>Python scripts<a class="headerlink" href="#python-scripts" title="Link to this heading"></a></h4>
+<p>Python scripts can be run directly from the activated virtual environment using the <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">&lt;script_name.py&gt;</span></code> command.</p>
+<p>Each submodules have two important files:</p>
 <ul class="simple">
-<li><p>Refonte du système de reporting</p></li>
-<li><p>Automatisation des processus manuels</p></li>
-<li><p>Amélioration des performances</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">settings_***.py</span></code>: contains all the hyperparameters and settings for the experiments.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">train_***.py</span></code>: contains the main training or execution loop.</p></li>
+</ul>
+<p>NB: When many setting_files are available, one has to import the good one in every files that use it.</p>
+</section>
+</section>
+</section>
+<section id="use-by-repository-and-content">
+<h2>4. Use by repository and content<a class="headerlink" href="#use-by-repository-and-content" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>ITER-autoencoder-for-labelling</p>
+<ul>
+<li><p>Description:</p></li>
+<li><p>Run steps:</p></li>
+</ul>
+</li>
+<li><p>ITER-magnetics-diagnostic-analysis</p>
+<ul>
+<li><p>Description:</p></li>
+<li><p>Run steps:</p></li>
+</ul>
+</li>
+<li><p>ITER-physical-parameters-with-SciNet</p>
+<ul>
+<li><p>Description:</p></li>
+<li><p>Run steps:</p></li>
+</ul>
+</li>
+<li><p>ITER-transformers-for-tokamak-timeseries</p>
+<ul>
+<li><p>Description:</p></li>
+<li><p>Run steps:</p></li>
+</ul>
+</li>
+<li><p>ITER-data-science-challenges</p>
+<ul>
+<li><p>Description:</p></li>
+<li><p>Run steps:</p></li>
+</ul>
+</li>
+<li><p>ITER-pendulum-physics-autoencoder</p>
+<ul>
+<li><p>Description:</p></li>
+<li><p>Run steps:</p></li>
+</ul>
+</li>
 </ul>
 </section>
-<section id="perimetre">
-<h3>Périmètre<a class="headerlink" href="#perimetre" title="Link to this heading"></a></h3>
-<p><strong>Période</strong> : {date_debut} à {date_fin}<br />
-<strong>Équipe</strong> : Moi-même<br />
-<strong>Technologies</strong> : Python, SQL, Sphinx</p>
-</section>
-</section>
-<section id="travaux-realises">
-<h2>🚀 Travaux Réalisés<a class="headerlink" href="#travaux-realises" title="Link to this heading"></a></h2>
-<section id="phase-1-analyse-et-conception-mois-1-2">
-<h3>Phase 1 : Analyse et Conception (Mois 1-2)<a class="headerlink" href="#phase-1-analyse-et-conception-mois-1-2" title="Link to this heading"></a></h3>
-<ul class="contains-task-list simple">
-<li class="task-list-item"><p><input class="task-list-item-checkbox" checked="checked" disabled="disabled" type="checkbox"> Audit de l’existant</p></li>
-<li class="task-list-item"><p><input class="task-list-item-checkbox" checked="checked" disabled="disabled" type="checkbox"> Spécifications techniques</p></li>
-<li class="task-list-item"><p><input class="task-list-item-checkbox" checked="checked" disabled="disabled" type="checkbox"> Architecture système</p></li>
-</ul>
-</section>
-<section id="phase-2-developpement-mois-3-5">
-<h3>Phase 2 : Développement (Mois 3-5)<a class="headerlink" href="#phase-2-developpement-mois-3-5" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">exemple_code</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exemple de code développé&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="s2">&quot;Résultat&quot;</span>
+<section id="further-ideas-and-improvements">
+<h2>5. Further ideas and improvements<a class="headerlink" href="#further-ideas-and-improvements" title="Link to this heading"></a></h2>
+<p>This work can be extended and improved in many ways. Here are some ideas for further development:</p>
+<section id="short-term-improvements">
+<h3>Short-term improvements:<a class="headerlink" href="#short-term-improvements" title="Link to this heading"></a></h3>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>- Decoder improvement in SciNet architecture.
+- 
+- 
 </pre></div>
 </div>
 </section>
+<section id="long-term-research-directions">
+<h3>Long-term research directions:<a class="headerlink" href="#long-term-research-directions" title="Link to this heading"></a></h3>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>- 
+</pre></div>
+</div>
+</section>
+</section>
+<section id="license">
+<h2>6. License<a class="headerlink" href="#license" title="Link to this heading"></a></h2>
+<p>This project is licensed under licenses specified in each repository.</p>
+<p>Code can be freely used with attribution to the author.</p>
+</section>
+<section id="author">
+<h2>7. Author<a class="headerlink" href="#author" title="Link to this heading"></a></h2>
+<p><strong>Louis Brusset</strong></p>
+<ul class="simple">
+<li><p>Email: <a class="reference external" href="mailto:louis&#46;brusset&#37;&#52;&#48;etu&#46;minesparis&#46;psl&#46;eu">louis<span>&#46;</span>brusset<span>&#64;</span>etu<span>&#46;</span>minesparis<span>&#46;</span>psl<span>&#46;</span>eu</a></p></li>
+<li><p>Organization (may 2025 - nov 2025): ITER Organization (IO)</p></li>
+<li><p>Institution (sept 2023 - sept 2027): École Nationale Supérieure des Mines de Paris</p></li>
+</ul>
+</section>
+<section id="acknowledgments">
+<h2>8. Acknowledgments<a class="headerlink" href="#acknowledgments" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>ITER Organization for providing the internship opportunity</p></li>
+<li><p>Simon McIntosh and the Plasma Modeling &amp; Analysis section for supervision and guidance</p></li>
+<li><p>MAST team for data access and support (expecially UKAEA scientist <a class="reference external" href="https://scholar.google.com/citations?user=1936RLMAAAAJ&amp;amp;hl=en">Mr. Samuel Jackson</a>)</p></li>
+<li><p>École des Mines de Paris for academic supervision and providing knowledge</p></li>
+</ul>
 </section>
 </section>
 

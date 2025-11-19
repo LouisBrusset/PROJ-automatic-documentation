@@ -1,29 +1,204 @@
-# Documentation de mon Projet - Bilan des 6 derniers mois
+# Summary of work and implementation - Louis Brusset's Internship
 
-*Dernière mise à jour : {date}*
+Last updated: {17/11/2025}
 
-## 📋 Contexte du Projet
+Author: {Louis Brusset}
 
-### Objectifs initiaux
-- Refonte du système de reporting
-- Automatisation des processus manuels
-- Amélioration des performances
+## 1. Short introduction
 
-### Périmètre
-**Période** : {date_debut} à {date_fin}  
-**Équipe** : Moi-même  
-**Technologies** : Python, SQL, Sphinx
+This work was carried out during a six-month internship in the Plasma Modeling & Analysis section at ITER between May 19, 2025, and November 14, 2025.
+The goal was to open up avenues and ideas for restoring the physical parameters of a complex system using machine learning algorithms.
 
-## 🚀 Travaux Réalisés
+To do this, here is a presentation of the implemented code with instructions on how to use it and comments on its meaning and potential for improvement.
 
-### Phase 1 : Analyse et Conception (Mois 1-2)
-- [x] Audit de l'existant
-- [x] Spécifications techniques
-- [x] Architecture système
 
-### Phase 2 : Développement (Mois 3-5)
-```python
-def exemple_code():
-    """Exemple de code développé"""
-    return "Résultat"
-```
+## 2. Table of contents
+
+1. [Short introduction](#short-introduction)
+2. [Table of contents](#table-of-contents)
+3. [Overview of how it works](#overview-of-how-it-works)
+4. [Use by repository and content](#use-by-repository-and-content)
+5. [Further ideas and improvements](#further-ideas-and-improvements)
+6. [License](#license)
+7. [Author](#author)
+8. [Acknowledgments](#acknowledgments)
+
+
+## 3. Overview of how it works
+
+### A. Different repositories
+
+All the code developed during this internship is organized into six different repositories on [GitHub](https://github.com/LouisBrusset/). Below is a brief overview of each repository and its purpose. The list has been ordered by creation date:
+
+- [ITER-data-science-challenges](https://github.com/LouisBrusset/ITER-data-science-challenges)
+
+    This first is not linked with the project but contains some answers to data science challenges that were useful to get started.
+
+- [ITER-pendulum-physics-autoencoder](https://github.com/LouisBrusset/ITER-pendulum-physics-autoencoder)
+
+    This one tries to explore some way to use autoencoders to learn physical parameters on a simple pendulum dataset.
+
+- [ITER-magnetics-diagnostic-analysis](https://github.com/LouisBrusset/ITER-magnetics-diagnostic-analysis)
+
+    This one was the begining of the main project, exploring magnetics diagnostics data from tokamaks and try to implemente MSCRED, SciNet, Iterative VAE architectures.
+
+- [ITER-physical-parameters-with-SciNet](https://github.com/LouisBrusset/ITER-physical-parameters-with-SciNet)
+
+    This one aims to leverage the SciNet architecture to predict physical parameters from the processed diagnostic data (magnetics + pendulum).
+
+- [ITER-transformers-for-tokamak-timeseries](https://github.com/LouisBrusset/ITER-transformers-for-tokamak-timeseries)
+
+    This one explores transformer architectures for tokamak timeseries data, with some experiments on masked modeling and forecasting (mainly pendulum).
+
+- [ITER-autoencoder-for-labelling](https://github.com/LouisBrusset/ITER-autoencoder-for-labelling)
+
+    This last repo focuses on the creation of a GUI with FastAPI to label timeseries data using an autoencoder for anomaly detection.
+
+## B. Code organization
+
+The code in the two first repositories is organised in notebooks, while the code in the other repositories is mainly organised in scripts and modules. Each repository contains a README file with more detailed instructions on how to run the code and reproduce the results. 
+
+## C. Environment setup
+
+To ensure reproductibility, each repository rely on a different Python virtual environment. The recommended way to set up the environment is to use `uv` and to install the dependencies listed in the `pyproject.toml` files.
+
+Here is a general outline of the steps to set up the environment for each repository:
+
+1. Install Python 3.11 (recomended) from [python.org](https://www.python.org/downloads/release/python-31114/).
+    
+    And isntall `uv` if you don't have it yet:
+
+    ```bash
+    pip install --upgrade pip
+    pip install pipx
+    pipx ensurepath
+    pipx install uv
+
+    pipx --version
+    uv --version
+    ```
+
+    NB: Python 3.11 is recommended to ensure compatibility with all dependencies used in the repositories (e.g. PyTorch).
+
+2. Clone the repository from GitHub into your local machine:
+
+    ```bash
+    cd <desired_parent_folder>
+    git clone <repository_url>
+    ```
+
+3. Create and activate a virtual environment using `uv`:
+
+    ```bash
+    uv venv --python 3.11
+    source .venv/bin/activate   # macOS/Linux
+    source .venv/Scripts/activate  # Bash on Windows
+    .venv\Scripts\Activate.ps1  # PowerShell on Windows
+    ```
+
+4. Install the dependencies using `uv`:
+
+    ```bash
+    uv pip install -e .
+    ```
+
+5. (Optional) Install the dev dependencies:
+
+
+    ```bash
+    uv pip install -e .[dev]
+    ```
+    To perform development actions or run tests.
+
+
+### D. Running the code
+
+#### Jupyter Notebooks
+
+If you want to run the notebooks, you can start Jupyter Lab or Jupyter Notebook from the activated virtual environment or download the corresponding module in VSCode.
+
+#### Python scripts
+
+Python scripts can be run directly from the activated virtual environment using the `uv run <script_name.py>` command.
+
+Each submodules have two important files:
+
+- `settings_***.py`: contains all the hyperparameters and settings for the experiments.
+- `train_***.py`: contains the main training or execution loop.
+
+NB: When many setting_files are available, one has to import the good one in every files that use it.
+
+## 4. Use by repository and content
+
+- ITER-autoencoder-for-labelling
+    - Description: 
+    - Run steps:
+    
+
+- ITER-magnetics-diagnostic-analysis
+    - Description:
+    - Run steps:
+    
+
+- ITER-physical-parameters-with-SciNet
+    - Description:
+    - Run steps:
+    
+
+- ITER-transformers-for-tokamak-timeseries
+    - Description:
+    - Run steps:
+    
+
+- ITER-data-science-challenges
+    - Description:
+    - Run steps:
+    
+
+- ITER-pendulum-physics-autoencoder
+    - Description:
+    - Run steps:
+    
+
+
+
+
+
+
+## 5. Further ideas and improvements
+
+This work can be extended and improved in many ways. Here are some ideas for further development:
+
+### Short-term improvements:
+    - Decoder improvement in SciNet architecture.
+    - 
+    - 
+### Long-term research directions:
+    - 
+
+
+
+## 6. License
+
+This project is licensed under licenses specified in each repository.
+
+Code can be freely used with attribution to the author.
+
+## 7. Author
+
+**Louis Brusset**
+- Email: [louis.brusset@etu.minesparis.psl.eu](mailto:louis.brusset@etu.minesparis.psl.eu)
+- Organization (may 2025 - nov 2025): ITER Organization (IO)
+- Institution (sept 2023 - sept 2027): École Nationale Supérieure des Mines de Paris
+
+## 8. Acknowledgments
+
+- ITER Organization for providing the internship opportunity
+- Simon McIntosh and the Plasma Modeling & Analysis section for supervision and guidance
+- MAST team for data access and support (expecially UKAEA scientist [Mr. Samuel Jackson](https://scholar.google.com/citations?user=1936RLMAAAAJ&hl=en))
+- École des Mines de Paris for academic supervision and providing knowledge
+
+
+
+
+
