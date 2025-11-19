@@ -1,7 +1,39 @@
 \babel@toc {english}{}\relax 
-\contentsline {chapter}{\numberline {1}📋 Contexte du Projet}{3}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Objectifs initiaux}{3}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Périmètre}{3}{section.1.2}%
-\contentsline {chapter}{\numberline {2}🚀 Travaux Réalisés}{5}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Phase 1 : Analyse et Conception (Mois 1\sphinxhyphen {}2)}{5}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Phase 2 : Développement (Mois 3\sphinxhyphen {}5)}{5}{section.2.2}%
+\contentsline {chapter}{\numberline {1}1. Short introduction}{3}{chapter.1}%
+\contentsline {chapter}{\numberline {2}2. Table of contents}{5}{chapter.2}%
+\contentsline {chapter}{\numberline {3}3. Overview of how it works}{7}{chapter.3}%
+\contentsline {section}{\numberline {3.1}A. Different repositories}{7}{section.3.1}%
+\contentsline {chapter}{\numberline {4}B. Code organization}{9}{chapter.4}%
+\contentsline {chapter}{\numberline {5}C. Environment setup}{11}{chapter.5}%
+\contentsline {section}{\numberline {5.1}D. Running the code}{11}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Jupyter Notebooks}{11}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Python scripts}{12}{subsection.5.1.2}%
+\contentsline {chapter}{\numberline {6}4. Use by repository and content}{13}{chapter.6}%
+\contentsline {section}{\numberline {6.1}ITER\sphinxhyphen {}data\sphinxhyphen {}science\sphinxhyphen {}challenges}{13}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Description:}{13}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}Content:}{13}{subsection.6.1.2}%
+\contentsline {section}{\numberline {6.2}ITER\sphinxhyphen {}pendulum\sphinxhyphen {}physics\sphinxhyphen {}autoencoder}{13}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Description:}{13}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Content:}{13}{subsection.6.2.2}%
+\contentsline {section}{\numberline {6.3}ITER\sphinxhyphen {}magnetics\sphinxhyphen {}diagnostic\sphinxhyphen {}analysis}{13}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Description:}{13}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Content:}{14}{subsection.6.3.2}%
+\contentsline {section}{\numberline {6.4}ITER\sphinxhyphen {}physical\sphinxhyphen {}parameters\sphinxhyphen {}with\sphinxhyphen {}SciNet}{14}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Description:}{14}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}Content:}{14}{subsection.6.4.2}%
+\contentsline {section}{\numberline {6.5}ITER\sphinxhyphen {}transformers\sphinxhyphen {}for\sphinxhyphen {}tokamak\sphinxhyphen {}timeseries}{15}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}Description:}{15}{subsection.6.5.1}%
+\contentsline {subsection}{\numberline {6.5.2}Content:}{15}{subsection.6.5.2}%
+\contentsline {section}{\numberline {6.6}ITER\sphinxhyphen {}autoencoder\sphinxhyphen {}for\sphinxhyphen {}labelling}{15}{section.6.6}%
+\contentsline {subsection}{\numberline {6.6.1}Description:}{15}{subsection.6.6.1}%
+\contentsline {subsection}{\numberline {6.6.2}Content:}{15}{subsection.6.6.2}%
+\contentsline {section}{\numberline {6.7}Nota bene}{16}{section.6.7}%
+\contentsline {chapter}{\numberline {7}5. Other information}{17}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Cluster usage}{17}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Big datasets}{17}{section.7.2}%
+\contentsline {chapter}{\numberline {8}6. Further ideas and improvements}{19}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Short\sphinxhyphen {}term improvements:}{19}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Long\sphinxhyphen {}term research directions:}{20}{section.8.2}%
+\contentsline {chapter}{\numberline {9}7. License}{21}{chapter.9}%
+\contentsline {chapter}{\numberline {10}8. Author}{23}{chapter.10}%
+\contentsline {chapter}{\numberline {11}9. Acknowledgments}{25}{chapter.11}%

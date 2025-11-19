@@ -226,7 +226,9 @@ In the `\src\transformers_for_timeseries` folder, you will find:
 ### ITER-autoencoder-for-labelling
 #### Description:
 
-This last repository contains the GUI tool developed with FastAPI to label timeseries data using an autoencoder for anomaly detection.
+This last repository has been inspired by the work of UKAEA scientist Samuel Jackson with the MAST tokamak data: [MAST Autoencoder Anomaly Detection](https://github.com/samueljackson92/mast-signal-validation).
+
+It contains the GUI tool developed with FastAPI to label timeseries data using an autoencoder for anomaly detection.
 
 #### Content:
 
@@ -279,18 +281,18 @@ This work can be extended and improved in many ways. Here are some ideas for fur
     The encoder can reconstruct pretty well the physical parameters, but the decoder struggles to reconstruct the input data from the latent representation. Improving the decoder architecture or training procedure could enhance overall performance.
     
     Ideas to explore:
-    - More complex decoder architectures (e.g., using attention mechanisms, LSTM or deconvolution layer). But this would increase the number of parameters and the training time. This would also be difficult to train without a loss on meaning trought the gradient flow.
+    - More complex decoder architectures (e.g., using attention mechanisms, LSTM or deconvolution layer). But this would increase the number of parameters and the training time. This would also be difficult to train without a loss of meaning trought the gradient flow.
     - Pretraining the decoder separately before joint training with the encoder.
-    - Using a different loss function that better captures the reconstruction quality.
-    - Data augmentation and preprocessing (e.g., normalization, noise addition) to improve model robustness.
+    - Using a different loss function that better captures the reconstruction quality (e.g. time-patched MSE, perceptual loss, ??).
+    - Data augmentation and preprocessing (e.g. normalization, noise addition) to have more samples and improve model robustness.
 
 - Reconsider the use of transformers into the encoder:
-    - The transformer architecture as a feature extractor in the SciNet encoder has benefits (various length for input timeseries, patches act like word in a sentence) and drawbacks (High dimensionality, loss of the meaningful informations).
+    - The transformer architecture as a feature extractor in the SciNet encoder has benefits (various length for input timeseries, patches act like word in a sentence) and drawbacks (High dimensionality, loss of the meaningful informations). Moreover, the encoder alone without transformers seems to perform better in the current experiments.
     - If exists, try to find a transformers that takes as input the paramerters in the latentspace and reconstruct the timeseries data. This would be a good alternative to the decoder improvement (but probably more computationally expensive).
 
 - Reconsider the use of MSCRED architecture for anomaly detection on magnetics diagnostics data with this ideas
 
-    MSCRED is not only for short-term anomaly detection but can also be used for long-term anomalies. The current implementation focuses on short-term anomalies, because the size of the correlations windows are small (e.g., 10-60 time steps). To detect long-term anomalies (e.g. of the range of one shot time length), we could increase the size of the correlation windows to, for instance, the mean length of the shots (e.g., 2000-2500 time steps). This would allow the model to capture long-term dependencies and patterns in the data, potentially improving its ability to detect change in the physical parameter in a unsupervised way.
+    MSCRED is not only for short-term anomaly detection but can also be used for long-term anomalies. The current implementation focuses on short-term anomalies, because the size of the correlations windows are small (e.g., 10-60 time steps). To detect long-term anomalies (e.g. of the range of one shot time length), we could increase the size of the correlation windows to, for instance, the mean length of the shots (e.g., 2000-2500 time steps). This would allow the model to capture long-term dependencies and patterns in the data, potentially improving its ability to detect change in the physical parameter though the lifetime of the tokamak in a unsupervised way.
 
 ### Long-term research directions:
 - To analyse the learned representations:
@@ -303,7 +305,7 @@ This work can be extended and improved in many ways. Here are some ideas for fur
     The beginig of idea I have was: If we fear to give to the network too much information about the physical parameters we want to learn, maybe we can give it only partial information. For example, instead of giving the exact timeseries, we could give a part of the trend-seasonality decomposition, or a smoothed version of the timeseries. This way, the network would have to infer the physical parameters from less direct information, potentially leading to more robust and generalizable representations.
     [Deep Neural Networks to Recover Unknown Physical Parameters from OscillatingTime Series](https://arxiv.org/abs/2101.03850).
 
-    Regarding this topic, the python library statsmodels has a good implementation of STL decomposition that could be used to preprocess the timeseries data before feeding it into the SciNet architecture: [STL Decomposition in statsmodels](https://www.statsmodels.org/dev/examples/notebooks/generated/stl_decomposition.html).
+    Regarding this topic, the python library `statsmodels` has a good implementation of STL decomposition that could be used to preprocess the timeseries data before feeding it into the SciNet architecture: [STL Decomposition in statsmodels](https://www.statsmodels.org/dev/examples/notebooks/generated/stl_decomposition.html).
 
 
 ## 7. License

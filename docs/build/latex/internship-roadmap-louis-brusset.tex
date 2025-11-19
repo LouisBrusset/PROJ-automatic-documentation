@@ -63,7 +63,7 @@
 
 
 \title{Internship\sphinxhyphen{}roadmap\sphinxhyphen{}Louis\sphinxhyphen{}Brusset}
-\date{Nov 14, 2025}
+\date{Nov 19, 2025}
 \release{0.1}
 \author{Louis Brusset}
 \newcommand{\sphinxlogo}{\vbox{}}
@@ -85,64 +85,708 @@
 
 
 \sphinxAtStartPar
-\sphinxstyleemphasis{Dernière mise à jour : \{date\}}
+Last updated: \{17/11/2025\}
+
+\sphinxAtStartPar
+Author: \{Louis Brusset\}
 
 
-\chapter{📋 Contexte du Projet}
-\label{\detokenize{index:contexte-du-projet}}
+\chapter{1. Short introduction}
+\label{\detokenize{index:short-introduction}}
+\sphinxAtStartPar
+This work was carried out during a six\sphinxhyphen{}month internship in the Plasma Modeling \& Analysis section at ITER between May 19, 2025, and November 14, 2025.
+The goal was to open up avenues and ideas for restoring the physical parameters of a complex system using machine learning algorithms.
 
-\section{Objectifs initiaux}
-\label{\detokenize{index:objectifs-initiaux}}\begin{itemize}
+\sphinxAtStartPar
+To do this, here is a presentation of the implemented code with instructions on how to use it and comments on its meaning and potential for improvement.
+
+\sphinxAtStartPar
+Thanks to this document, you will be able to understand the organization of the code, how to set up the environment, and how to run the experiments. To complete this, here is a link to download big Xarray Datasets used in the experiments: \sphinxhref{https://www.swisstransfer.com/d/a38f5b7e-d2c8-4fe6-8c1b-eb45ec8b55d3}{SwissTransfer Link} (available until 14/12/2025). But it’s of course possible to regenerate the datasets using the provided code.
+
+
+\chapter{2. Table of contents}
+\label{\detokenize{index:table-of-contents}}\begin{enumerate}
+\sphinxsetlistlabels{\arabic}{enumi}{enumii}{}{.}%
 \item {} 
 \sphinxAtStartPar
-Refonte du système de reporting
+{\hyperref[\detokenize{index:short-introduction}]{\sphinxcrossref{\DUrole{xref}{\DUrole{myst}{Short introduction}}}}}
 
 \item {} 
 \sphinxAtStartPar
-Automatisation des processus manuels
+{\hyperref[\detokenize{index:table-of-contents}]{\sphinxcrossref{\DUrole{xref}{\DUrole{myst}{Table of contents}}}}}
 
 \item {} 
 \sphinxAtStartPar
-Amélioration des performances
+{\hyperref[\detokenize{index:overview-of-how-it-works}]{\sphinxcrossref{\DUrole{xref}{\DUrole{myst}{Overview of how it works}}}}}
+
+\item {} 
+\sphinxAtStartPar
+{\hyperref[\detokenize{index:use-by-repository-and-content}]{\sphinxcrossref{\DUrole{xref}{\DUrole{myst}{Use by repository and content}}}}}
+
+\item {} 
+\sphinxAtStartPar
+{\hyperref[\detokenize{index:other-information}]{\sphinxcrossref{\DUrole{xref}{\DUrole{myst}{Other information}}}}}
+
+\item {} 
+\sphinxAtStartPar
+{\hyperref[\detokenize{index:further-ideas-and-improvements}]{\sphinxcrossref{\DUrole{xref}{\DUrole{myst}{Further ideas and improvements}}}}}
+
+\item {} 
+\sphinxAtStartPar
+{\hyperref[\detokenize{index:license}]{\sphinxcrossref{\DUrole{xref}{\DUrole{myst}{License}}}}}
+
+\item {} 
+\sphinxAtStartPar
+{\hyperref[\detokenize{index:author}]{\sphinxcrossref{\DUrole{xref}{\DUrole{myst}{Author}}}}}
+
+\item {} 
+\sphinxAtStartPar
+{\hyperref[\detokenize{index:acknowledgments}]{\sphinxcrossref{\DUrole{xref}{\DUrole{myst}{Acknowledgments}}}}}
+
+\end{enumerate}
+
+
+\chapter{3. Overview of how it works}
+\label{\detokenize{index:overview-of-how-it-works}}
+
+\section{A. Different repositories}
+\label{\detokenize{index:a-different-repositories}}
+\sphinxAtStartPar
+All the code developed during this internship is organized into six different repositories on \sphinxhref{https://github.com/LouisBrusset/}{GitHub}. Below is a brief overview of each repository and its purpose. The list has been ordered by creation date:
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+\sphinxhref{https://github.com/LouisBrusset/ITER-data-science-challenges}{ITER\sphinxhyphen{}data\sphinxhyphen{}science\sphinxhyphen{}challenges}
+
+\sphinxAtStartPar
+This first is not linked with the project but contains some answers to data science challenges that were useful to get started.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxhref{https://github.com/LouisBrusset/ITER-pendulum-physics-autoencoder}{ITER\sphinxhyphen{}pendulum\sphinxhyphen{}physics\sphinxhyphen{}autoencoder}
+
+\sphinxAtStartPar
+This one tries to explore some way to use autoencoders to learn physical parameters on a simple pendulum dataset.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxhref{https://github.com/LouisBrusset/ITER-magnetics-diagnostic-analysis}{ITER\sphinxhyphen{}magnetics\sphinxhyphen{}diagnostic\sphinxhyphen{}analysis}
+
+\sphinxAtStartPar
+This one was the begining of the main project, exploring magnetics diagnostics data from tokamaks and try to implemente MSCRED, SciNet, Iterative VAE architectures.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxhref{https://github.com/LouisBrusset/ITER-physical-parameters-with-SciNet}{ITER\sphinxhyphen{}physical\sphinxhyphen{}parameters\sphinxhyphen{}with\sphinxhyphen{}SciNet}
+
+\sphinxAtStartPar
+This one aims to leverage the SciNet architecture to predict physical parameters from the processed diagnostic data (magnetics + pendulum).
+
+\item {} 
+\sphinxAtStartPar
+\sphinxhref{https://github.com/LouisBrusset/ITER-transformers-for-tokamak-timeseries}{ITER\sphinxhyphen{}transformers\sphinxhyphen{}for\sphinxhyphen{}tokamak\sphinxhyphen{}timeseries}
+
+\sphinxAtStartPar
+This one explores transformer architectures for tokamak timeseries data, with some experiments on masked modeling and forecasting (mainly pendulum).
+
+\item {} 
+\sphinxAtStartPar
+\sphinxhref{https://github.com/LouisBrusset/ITER-autoencoder-for-labelling}{ITER\sphinxhyphen{}autoencoder\sphinxhyphen{}for\sphinxhyphen{}labelling}
+
+\sphinxAtStartPar
+This last repo focuses on the creation of a GUI with FastAPI to label timeseries data using an autoencoder for anomaly detection.
 
 \end{itemize}
 
 
-\section{Périmètre}
-\label{\detokenize{index:perimetre}}
+\chapter{B. Code organization}
+\label{\detokenize{index:b-code-organization}}
 \sphinxAtStartPar
-\sphinxstylestrong{Période} : \{date\_debut\} à \{date\_fin\}\\
-\sphinxstylestrong{Équipe} : Moi\sphinxhyphen{}même\\
-\sphinxstylestrong{Technologies} : Python, SQL, Sphinx
+The code in the two first repositories is organised in notebooks, while the code in the other repositories is mainly organised in scripts and modules. Each repository contains a README file with more detailed instructions on how to run the code and reproduce the results.
 
 
-\chapter{🚀 Travaux Réalisés}
-\label{\detokenize{index:travaux-realises}}
+\chapter{C. Environment setup}
+\label{\detokenize{index:c-environment-setup}}
+\sphinxAtStartPar
+To ensure reproductibility, each repository rely on a different Python virtual environment. The recommended way to set up the environment is to use \sphinxcode{\sphinxupquote{uv}} and to install the dependencies listed in the \sphinxcode{\sphinxupquote{pyproject.toml}} files.
 
-\section{Phase 1 : Analyse et Conception (Mois 1\sphinxhyphen{}2)}
-\label{\detokenize{index:phase-1-analyse-et-conception-mois-1-2}}\begin{itemize}
+\sphinxAtStartPar
+Here is a general outline of the steps to set up the environment for each repository:
+\begin{enumerate}
+\sphinxsetlistlabels{\arabic}{enumi}{enumii}{}{.}%
 \item {} 
 \sphinxAtStartPar
- Audit de l’existant
+Install Python 3.11 (recomended) from \sphinxhref{https://www.python.org/downloads/release/python-31114/}{python.org}.
 
-\item {} 
 \sphinxAtStartPar
- Spécifications techniques
+And isntall \sphinxcode{\sphinxupquote{uv}} if you don’t have it yet:
 
-\item {} 
-\sphinxAtStartPar
- Architecture système
-
-\end{itemize}
-
-
-\section{Phase 2 : Développement (Mois 3\sphinxhyphen{}5)}
-\label{\detokenize{index:phase-2-developpement-mois-3-5}}
 \begin{sphinxVerbatim}[commandchars=\\\{\}]
-\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{exemple\PYGZus{}code}\PYG{p}{(}\PYG{p}{)}\PYG{p}{:}
-\PYG{+w}{    }\PYG{l+s+sd}{\PYGZdq{}\PYGZdq{}\PYGZdq{}Exemple de code développé\PYGZdq{}\PYGZdq{}\PYGZdq{}}
-    \PYG{k}{return} \PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{Résultat}\PYG{l+s+s2}{\PYGZdq{}}
+pip\PYG{+w}{ }install\PYG{+w}{ }\PYGZhy{}\PYGZhy{}upgrade\PYG{+w}{ }pip
+pip\PYG{+w}{ }install\PYG{+w}{ }pipx
+pipx\PYG{+w}{ }ensurepath
+pipx\PYG{+w}{ }install\PYG{+w}{ }uv
+
+pipx\PYG{+w}{ }\PYGZhy{}\PYGZhy{}version
+uv\PYG{+w}{ }\PYGZhy{}\PYGZhy{}version
 \end{sphinxVerbatim}
+
+\sphinxAtStartPar
+NB: Python 3.11 is recommended to ensure compatibility with all dependencies used in the repositories (e.g. PyTorch).
+
+\item {} 
+\sphinxAtStartPar
+Clone the repository from GitHub into your local machine:
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+\PYG{n+nb}{cd}\PYG{+w}{ }\PYGZlt{}desired\PYGZus{}parent\PYGZus{}folder\PYGZgt{}
+git\PYG{+w}{ }clone\PYG{+w}{ }\PYGZlt{}repository\PYGZus{}url\PYGZgt{}
+\end{sphinxVerbatim}
+
+\item {} 
+\sphinxAtStartPar
+Create and activate a virtual environment using \sphinxcode{\sphinxupquote{uv}}:
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+uv\PYG{+w}{ }venv\PYG{+w}{ }\PYGZhy{}\PYGZhy{}python\PYG{+w}{ }\PYG{l+m}{3}.11
+\PYG{n+nb}{source}\PYG{+w}{ }.venv/bin/activate\PYG{+w}{   }\PYG{c+c1}{\PYGZsh{} macOS/Linux}
+\PYG{n+nb}{source}\PYG{+w}{ }.venv/Scripts/activate\PYG{+w}{  }\PYG{c+c1}{\PYGZsh{} Bash on Windows}
+.venv\PYG{l+s+se}{\PYGZbs{}S}cripts\PYG{l+s+se}{\PYGZbs{}A}ctivate.ps1\PYG{+w}{  }\PYG{c+c1}{\PYGZsh{} PowerShell on Windows}
+\end{sphinxVerbatim}
+
+\item {} 
+\sphinxAtStartPar
+Install the dependencies using \sphinxcode{\sphinxupquote{uv}}:
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+uv\PYG{+w}{ }pip\PYG{+w}{ }install\PYG{+w}{ }\PYGZhy{}e\PYG{+w}{ }.
+\end{sphinxVerbatim}
+
+\item {} 
+\sphinxAtStartPar
+(Optional) Install the dev dependencies:
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+uv\PYG{+w}{ }pip\PYG{+w}{ }install\PYG{+w}{ }\PYGZhy{}e\PYG{+w}{ }.\PYG{o}{[}dev\PYG{o}{]}
+\end{sphinxVerbatim}
+
+\sphinxAtStartPar
+To perform development actions or run tests.
+
+\end{enumerate}
+
+
+\section{D. Running the code}
+\label{\detokenize{index:d-running-the-code}}
+
+\subsection{Jupyter Notebooks}
+\label{\detokenize{index:jupyter-notebooks}}
+\sphinxAtStartPar
+If you want to run the notebooks, you can start Jupyter Lab or Jupyter Notebook from the activated virtual environment or download the corresponding module in VSCode.
+
+
+\subsection{Python scripts}
+\label{\detokenize{index:python-scripts}}
+\sphinxAtStartPar
+Python scripts can be run directly from the activated virtual environment using the \sphinxcode{\sphinxupquote{uv run \textless{}script\_name.py\textgreater{}}} command.
+
+\sphinxAtStartPar
+Each submodules have two important files:
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{settings\_***.py}}: contains all the hyperparameters and settings for the experiments.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{train\_***.py}}: contains the main training or execution loop.
+
+\end{itemize}
+
+\sphinxAtStartPar
+NB: When many setting\_files are available, one has to import the good one in every files that use it.
+
+
+\chapter{4. Use by repository and content}
+\label{\detokenize{index:use-by-repository-and-content}}
+
+\section{ITER\sphinxhyphen{}data\sphinxhyphen{}science\sphinxhyphen{}challenges}
+\label{\detokenize{index:iter-data-science-challenges}}
+
+\subsection{Description:}
+\label{\detokenize{index:description}}
+\sphinxAtStartPar
+This repository contains code for various data science challenges from this repository: https://github.com/Simon\sphinxhyphen{}McIntosh/data\sphinxhyphen{}science\sphinxhyphen{}challenges
+
+
+\subsection{Content:}
+\label{\detokenize{index:content}}
+\sphinxAtStartPar
+This code isn’t directly linked to the main project but was useful to get started.
+
+
+\section{ITER\sphinxhyphen{}pendulum\sphinxhyphen{}physics\sphinxhyphen{}autoencoder}
+\label{\detokenize{index:iter-pendulum-physics-autoencoder}}
+
+\subsection{Description:}
+\label{\detokenize{index:id1}}
+\sphinxAtStartPar
+This repository contains test of various architectures (mainly autoencoders) to learn physical parameters on a simple pendulum dataset. It’s a preliminary work to get familiar with physics\sphinxhyphen{}informed machine learning.
+
+
+\subsection{Content:}
+\label{\detokenize{index:id2}}
+\sphinxAtStartPar
+In the notebooks, you will find:
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+Data generation and visualization of a simple pendulum system.
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+Creation of a dataset of pendulum trajectories with varying lengths and initial conditions.
+
+\item {} 
+\sphinxAtStartPar
+Creation of pendulum trajectories from simple, double and damped and nondamped pendulums.
+
+\end{itemize}
+
+\item {} 
+\sphinxAtStartPar
+Implementation of autoencoder architectures to learn latent representations.
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+Hamiltonian Neural Networks (HNN)
+
+\item {} 
+\sphinxAtStartPar
+invertible Autoencoders with normalizing flows
+
+\item {} 
+\sphinxAtStartPar
+latent ODE autoencoders
+
+\item {} 
+\sphinxAtStartPar
+Physics\sphinxhyphen{}informed autoencoders
+
+\end{itemize}
+
+\end{itemize}
+
+
+\section{ITER\sphinxhyphen{}magnetics\sphinxhyphen{}diagnostic\sphinxhyphen{}analysis}
+\label{\detokenize{index:iter-magnetics-diagnostic-analysis}}
+
+\subsection{Description:}
+\label{\detokenize{index:id3}}
+\sphinxAtStartPar
+This repository corresponds to the beginning of the main project, exploring magnetics diagnostics data from tokamaks and trying to implement MSCRED, SciNet, Iterative VAE architectures.
+
+
+\subsection{Content:}
+\label{\detokenize{index:id4}}
+\sphinxAtStartPar
+In the \sphinxcode{\sphinxupquote{\textbackslash{}notebooks}} folder, you will find:
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+An exploration subfolder with the metadata opening and visualization of the magnetics diagnostics data from MAST tokamak.
+
+\item {} 
+\sphinxAtStartPar
+An experiment subfolder with various experiments on:
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+Test and implementation of MSCRED architecture for anomaly detection on magnetics diagnostics data.
+
+\item {} 
+\sphinxAtStartPar
+Implementation of Iterative VAE architecture for anomaly detection on magnetics diagnostics data.
+
+\item {} 
+\sphinxAtStartPar
+Implementation of SciNet architecture for learning physical parameters from pendulum data.
+
+\item {} 
+\sphinxAtStartPar
+EFIT data loading and visualization.
+
+\item {} 
+\sphinxAtStartPar
+Trend\sphinxhyphen{}seasonality decomposition of magnetics diagnostics data using STL decomposition. Beginning of study.
+
+\end{itemize}
+
+\end{itemize}
+
+\sphinxAtStartPar
+In the \sphinxcode{\sphinxupquote{\textbackslash{}src\textbackslash{}magnetics\_diagnostic\_analysis}} folder, you will find:
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+Data loading and preprocessing scripts for magnetics diagnostics data from the FAIT\sphinxhyphen{}MAST database.
+
+\item {} 
+\sphinxAtStartPar
+Machine learning tools and utilities for model training and evaluation.
+
+\item {} 
+\sphinxAtStartPar
+The main implementation of the MSCRED architecture.
+
+\item {} 
+\sphinxAtStartPar
+The main implementation of the Iterative VAE architecture.
+
+\item {} 
+\sphinxAtStartPar
+The main implementation of the SciNet architecture.
+
+\end{itemize}
+
+\sphinxAtStartPar
+In each submodules, find:
+\sphinxhyphen{} \sphinxcode{\sphinxupquote{settings\_*****.py}}: contains all the hyperparameters and training settings.
+\sphinxhyphen{} \sphinxcode{\sphinxupquote{train\_*****.py}}: contains the dataloader creation and the main training loop.
+\sphinxhyphen{} \sphinxcode{\sphinxupquote{\textbackslash{}utils}}: contains utility functions for data processing, model evaluation, and visualization.
+\sphinxhyphen{} \sphinxcode{\sphinxupquote{\textbackslash{}models}}: contains the model architectures and related components.
+
+
+\section{ITER\sphinxhyphen{}physical\sphinxhyphen{}parameters\sphinxhyphen{}with\sphinxhyphen{}SciNet}
+\label{\detokenize{index:iter-physical-parameters-with-scinet}}
+
+\subsection{Description:}
+\label{\detokenize{index:id5}}
+\sphinxAtStartPar
+This repository aims to leverage the SciNet architecture to predict physical parameters from the processed diagnostic data (magnetics + pendulum). It’s an extension of the previous work on SciNet to test more possibilities.
+
+
+\subsection{Content:}
+\label{\detokenize{index:id6}}
+\sphinxAtStartPar
+The \sphinxcode{\sphinxupquote{\textbackslash{}notebooks}} folder contains:
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+Data exploration and visualization
+
+\item {} 
+\sphinxAtStartPar
+The useful file is \sphinxcode{\sphinxupquote{synthetic\_forced\_pendulum\_scinet\_ipynb}}: begining of SciNet implementation on forced pendulum data and quick tests of dqtq creation function.
+
+\end{itemize}
+
+\sphinxAtStartPar
+The \sphinxcode{\sphinxupquote{\textbackslash{}src\textbackslash{}physical\_parameters\_SciNet}} contains:
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{\textbackslash{}data\_downloading}}: Data loading and preprocessing scripts for magnetics diagnostics data from the FAIT\sphinxhyphen{}MAST database. Possible to choose between variable time\sphinxhyphen{}length sequences or fixed ones.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{\textbackslash{}ml\_tools}}: Machine learning tools and utilities for model training and evaluation.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{\textbackslash{}model}}: The main implementation of the SciNet architecture adapted for the magnetics diagnostics data.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{\textbackslash{}utils}}: Utility functions for data processing, model training, model evaluation, and visualization.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{\textbackslash{}model\_instances}}: Specific instances of the SciNet model for different experiments. There are organised by index like \sphinxcode{\sphinxupquote{nX\_setting\_***.py}} and \sphinxcode{\sphinxupquote{nX\_train\_***.py}}.
+
+\end{itemize}
+
+
+\section{ITER\sphinxhyphen{}transformers\sphinxhyphen{}for\sphinxhyphen{}tokamak\sphinxhyphen{}timeseries}
+\label{\detokenize{index:iter-transformers-for-tokamak-timeseries}}
+
+\subsection{Description:}
+\label{\detokenize{index:id7}}
+\sphinxAtStartPar
+This repository explores transformer architectures for synthetic pendulum + tokamak timeseries data, with some experiments on masked modeling and forecasting (mainly pendulum). I’ve been interested in the PatchTST architecture and the TimesFM architecture form the Huggingface transformers package (\sphinxhref{https://huggingface.co/google/timesfm-2.5-200m-pytorch}{TimesFM}).
+
+
+\subsection{Content:}
+\label{\detokenize{index:id8}}
+\sphinxAtStartPar
+In the \sphinxcode{\sphinxupquote{\textbackslash{}notebooks}} folder, you will find:
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+Visualisation of the transformer architecture and components.
+
+\item {} 
+\sphinxAtStartPar
+Test of pretrained TimesFM model on synthetic data.
+
+\item {} 
+\sphinxAtStartPar
+Test of various input/ouput sizes for eqch pytorch modules to understand the architecture.
+
+\end{itemize}
+
+\sphinxAtStartPar
+In the \sphinxcode{\sphinxupquote{\textbackslash{}src\textbackslash{}transformers\_for\_timeseries}} folder, you will find:
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{\textbackslash{}data\_loading}}: Synthetic pendulum data generation. For MAST data loading, please refer to the other repositories and copy\sphinxhyphen{}paste the data files.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{\textbackslash{}ml\_tools}}: Machine learning tools and utilities for model training and evaluation.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{\textbackslash{}model}}: The main implementation of the SciNet architecture adapted with the TimesFM in the encoder as a new feature extractor.
+
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{\textbackslash{}utils}}: Utility functions for data processing, model training, model evaluation, and visualization
+
+\item {} 
+\sphinxAtStartPar
+\sphinxcode{\sphinxupquote{\textbackslash{}config\_and\_scripts}}: Settings with hyperparameters and training params.
+
+\end{itemize}
+
+
+\section{ITER\sphinxhyphen{}autoencoder\sphinxhyphen{}for\sphinxhyphen{}labelling}
+\label{\detokenize{index:iter-autoencoder-for-labelling}}
+
+\subsection{Description:}
+\label{\detokenize{index:id9}}
+\sphinxAtStartPar
+This last repository has been inspired by the work of UKAEA scientist Samuel Jackson with the MAST tokamak data: \sphinxhref{https://github.com/samueljackson92/mast-signal-validation}{MAST Autoencoder Anomaly Detection}.
+
+\sphinxAtStartPar
+It contains the GUI tool developed with FastAPI to label timeseries data using an autoencoder for anomaly detection.
+
+
+\subsection{Content:}
+\label{\detokenize{index:id10}}
+\sphinxAtStartPar
+It’s easy to use. After setting up the environment, just run:
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+make\PYG{+w}{ }run
+\end{sphinxVerbatim}
+
+\sphinxAtStartPar
+You will be able to:
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+Load or create a dataset of timeseries data (under the format explainedin the README).
+
+\item {} 
+\sphinxAtStartPar
+Visualize the raw timeseries data.
+
+\item {} 
+\sphinxAtStartPar
+Train an autoencoder model to reconstruct the timeseries data.
+
+\item {} 
+\sphinxAtStartPar
+Visualize the reconstruction error to identify potential anomalies.
+
+\item {} 
+\sphinxAtStartPar
+Manually label the timeseries data as normal or anomalous using the GUI by circling the anomalous parts. The output labels will be downloaded in a CSV file.
+
+\end{itemize}
+
+\sphinxAtStartPar
+For a new improvement, it would be interesting to add the possibility to load directly a latent representation from any model without retraining an autoencoder.
+
+\sphinxAtStartPar
+The directory \sphinxcode{\sphinxupquote{\textbackslash{}notebooks}} contains a script to build the \sphinxcode{\sphinxupquote{.npz}} dataset from the Xarray datasets used in the other repositories, for any chosen variable\sphinxhyphen{}channels.
+
+
+\section{Nota bene}
+\label{\detokenize{index:nota-bene}}
+\sphinxAtStartPar
+In each repository, further detailed instructions on how to run the code and reproduce the results are provided in the respective README files.
+
+
+\chapter{5. Other information}
+\label{\detokenize{index:other-information}}
+
+\section{Cluster usage}
+\label{\detokenize{index:cluster-usage}}
+\sphinxAtStartPar
+I’ve used the ITER cluster for training some models, especially for the SciNet experiments. The used partition was titan (8 GPU available), and you can submit jobs using SLURM scripts.
+
+\sphinxAtStartPar
+It’s also possible to use titan partition interactively with the command:
+
+\begin{sphinxVerbatim}[commandchars=\\\{\}]
+srun\PYG{+w}{ }\PYGZhy{}\PYGZhy{}partition\PYG{o}{=}titan\PYG{+w}{ }\PYGZhy{}\PYGZhy{}gres\PYG{o}{=}gpu:8\PYG{+w}{ }\PYGZhy{}\PYGZhy{}cpus\PYGZhy{}per\PYGZhy{}task\PYG{o}{=}\PYG{l+m}{4}\PYG{+w}{ }\PYGZhy{}\PYGZhy{}mem\PYG{o}{=}16G\PYG{+w}{ }\PYGZhy{}\PYGZhy{}time\PYG{o}{=}\PYG{l+m}{02}:00:00\PYG{+w}{ }\PYGZhy{}\PYGZhy{}pty\PYG{+w}{ }bash
+\end{sphinxVerbatim}
+
+
+\section{Big datasets}
+\label{\detokenize{index:big-datasets}}
+\sphinxAtStartPar
+The datasets used in the experiments are quite large (several GBs). To facilitate access, I’ve uploaded them to \sphinxhref{https://www.swisstransfer.com/d/a38f5b7e-d2c8-4fe6-8c1b-eb45ec8b55d3}{SwissTransfer} (available until 14/12/2025). You can download them and place them in the appropriate directories as specified in each repository’s README file.
+
+\sphinxAtStartPar
+Two big datasets are provided:
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+Magnetics diagnostics data from MAST tokamak (Xarray format, \textasciitilde{}12.5GB).
+
+\item {} 
+\sphinxAtStartPar
+Selected shots from MAST tokamak with same timestamps for every shots (Xarray format, \textasciitilde{}4.5GB).
+
+\end{itemize}
+
+
+\chapter{6. Further ideas and improvements}
+\label{\detokenize{index:further-ideas-and-improvements}}
+\sphinxAtStartPar
+This work can be extended and improved in many ways. Here are some ideas for further development:
+
+
+\section{Short\sphinxhyphen{}term improvements:}
+\label{\detokenize{index:short-term-improvements}}\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+Decoder improvement in SciNet architecture:
+
+\sphinxAtStartPar
+The encoder can reconstruct pretty well the physical parameters, but the decoder struggles to reconstruct the input data from the latent representation. Improving the decoder architecture or training procedure could enhance overall performance.
+
+\sphinxAtStartPar
+Ideas to explore:
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+More complex decoder architectures (e.g., using attention mechanisms, LSTM or deconvolution layer). But this would increase the number of parameters and the training time. This would also be difficult to train without a loss of meaning trought the gradient flow.
+
+\item {} 
+\sphinxAtStartPar
+Pretraining the decoder separately before joint training with the encoder.
+
+\item {} 
+\sphinxAtStartPar
+Using a different loss function that better captures the reconstruction quality (e.g. time\sphinxhyphen{}patched MSE, perceptual loss, ??).
+
+\item {} 
+\sphinxAtStartPar
+Data augmentation and preprocessing (e.g. normalization, noise addition) to have more samples and improve model robustness.
+
+\end{itemize}
+
+\item {} 
+\sphinxAtStartPar
+Reconsider the use of transformers into the encoder:
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+The transformer architecture as a feature extractor in the SciNet encoder has benefits (various length for input timeseries, patches act like word in a sentence) and drawbacks (High dimensionality, loss of the meaningful informations). Moreover, the encoder alone without transformers seems to perform better in the current experiments.
+
+\item {} 
+\sphinxAtStartPar
+If exists, try to find a transformers that takes as input the paramerters in the latentspace and reconstruct the timeseries data. This would be a good alternative to the decoder improvement (but probably more computationally expensive).
+
+\end{itemize}
+
+\item {} 
+\sphinxAtStartPar
+Reconsider the use of MSCRED architecture for anomaly detection on magnetics diagnostics data with this ideas
+
+\sphinxAtStartPar
+MSCRED is not only for short\sphinxhyphen{}term anomaly detection but can also be used for long\sphinxhyphen{}term anomalies. The current implementation focuses on short\sphinxhyphen{}term anomalies, because the size of the correlations windows are small (e.g., 10\sphinxhyphen{}60 time steps). To detect long\sphinxhyphen{}term anomalies (e.g. of the range of one shot time length), we could increase the size of the correlation windows to, for instance, the mean length of the shots (e.g., 2000\sphinxhyphen{}2500 time steps). This would allow the model to capture long\sphinxhyphen{}term dependencies and patterns in the data, potentially improving its ability to detect change in the physical parameter though the lifetime of the tokamak in a unsupervised way.
+
+\end{itemize}
+
+
+\section{Long\sphinxhyphen{}term research directions:}
+\label{\detokenize{index:long-term-research-directions}}\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+To analyse the learned representations:
+
+\sphinxAtStartPar
+Promising paper I didn’t read entirely yet:
+\sphinxhref{https://arxiv.org/abs/2105.01289}{Representation Learning for Clustering via Building Consensus}.
+
+\item {} 
+\sphinxAtStartPar
+To put into question the choice of the \sphinxcode{\sphinxupquote{Question}} in ScinNet architecture in the contexte of tokamak timeseries.
+
+\sphinxAtStartPar
+The beginig of idea I have was: If we fear to give to the network too much information about the physical parameters we want to learn, maybe we can give it only partial information. For example, instead of giving the exact timeseries, we could give a part of the trend\sphinxhyphen{}seasonality decomposition, or a smoothed version of the timeseries. This way, the network would have to infer the physical parameters from less direct information, potentially leading to more robust and generalizable representations.
+\sphinxhref{https://arxiv.org/abs/2101.03850}{Deep Neural Networks to Recover Unknown Physical Parameters from OscillatingTime Series}.
+
+\sphinxAtStartPar
+Regarding this topic, the python library \sphinxcode{\sphinxupquote{statsmodels}} has a good implementation of STL decomposition that could be used to preprocess the timeseries data before feeding it into the SciNet architecture: \sphinxhref{https://www.statsmodels.org/dev/examples/notebooks/generated/stl\_decomposition.html}{STL Decomposition in statsmodels}.
+
+\end{itemize}
+
+
+\chapter{7. License}
+\label{\detokenize{index:license}}
+\sphinxAtStartPar
+This project is licensed under licenses specified in each repository.
+
+\sphinxAtStartPar
+Code can be freely used with attribution to the author.
+
+
+\chapter{8. Author}
+\label{\detokenize{index:author}}
+\sphinxAtStartPar
+\sphinxstylestrong{Louis Brusset}
+\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+Email: \sphinxhref{mailto:louis.brusset@etu.minesparis.psl.eu}{louis.brusset@etu.minesparis.psl.eu}
+
+\item {} 
+\sphinxAtStartPar
+Organization (may 2025 \sphinxhyphen{} nov 2025): ITER Organization (IO)
+
+\item {} 
+\sphinxAtStartPar
+Institution (sept 2023 \sphinxhyphen{} sept 2027): École Nationale Supérieure des Mines de Paris
+
+\end{itemize}
+
+
+\chapter{9. Acknowledgments}
+\label{\detokenize{index:acknowledgments}}\begin{itemize}
+\item {} 
+\sphinxAtStartPar
+ITER Organization for providing the internship opportunity
+
+\item {} 
+\sphinxAtStartPar
+Simon McIntosh and the Plasma Modeling \& Analysis section for supervision and guidance
+
+\item {} 
+\sphinxAtStartPar
+MAST team for data access and support (expecially UKAEA scientist \sphinxhref{https://scholar.google.com/citations?user=1936RLMAAAAJ\&amp;hl=en}{Mr. Samuel Jackson})
+
+\item {} 
+\sphinxAtStartPar
+École des Mines de Paris for academic supervision and providing knowledge
+
+\end{itemize}
 
 
 
