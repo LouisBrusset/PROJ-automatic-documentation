@@ -11,6 +11,8 @@ The goal was to open up avenues and ideas for restoring the physical parameters 
 
 To do this, here is a presentation of the implemented code with instructions on how to use it and comments on its meaning and potential for improvement.
 
+Thanks to this document, you will be able to understand the organization of the code, how to set up the environment, and how to run the experiments. To complete this, here is a link to download big Xarray Datasets used in the experiments: [SwissTransfer Link](https://www.swisstransfer.com/d/a38f5b7e-d2c8-4fe6-8c1b-eb45ec8b55d3) (available until 14/12/2025). But it's of course possible to regenerate the datasets using the provided code.
+
 
 ## 2. Table of contents
 
@@ -18,10 +20,11 @@ To do this, here is a presentation of the implemented code with instructions on 
 2. [Table of contents](#table-of-contents)
 3. [Overview of how it works](#overview-of-how-it-works)
 4. [Use by repository and content](#use-by-repository-and-content)
-5. [Further ideas and improvements](#further-ideas-and-improvements)
-6. [License](#license)
-7. [Author](#author)
-8. [Acknowledgments](#acknowledgments)
+5. [Other information](#other-information)
+6. [Further ideas and improvements](#further-ideas-and-improvements)
+7. [License](#license)
+8. [Author](#author)
+9. [Acknowledgments](#acknowledgments)
 
 
 ## 3. Overview of how it works
@@ -112,13 +115,10 @@ Here is a general outline of the steps to set up the environment for each reposi
 
 
 ### D. Running the code
-
 #### Jupyter Notebooks
-
 If you want to run the notebooks, you can start Jupyter Lab or Jupyter Notebook from the activated virtual environment or download the corresponding module in VSCode.
 
 #### Python scripts
-
 Python scripts can be run directly from the activated virtual environment using the `uv run <script_name.py>` command.
 
 Each submodules have two important files:
@@ -129,43 +129,140 @@ Each submodules have two important files:
 NB: When many setting_files are available, one has to import the good one in every files that use it.
 
 ## 4. Use by repository and content
+### ITER-data-science-challenges
+#### Description:
+This repository contains code for various data science challenges from this repository: https://github.com/Simon-McIntosh/data-science-challenges
 
-- ITER-autoencoder-for-labelling
-    - Description: 
-    - Run steps:
-    
-
-- ITER-magnetics-diagnostic-analysis
-    - Description:
-    - Run steps:
-    
-
-- ITER-physical-parameters-with-SciNet
-    - Description:
-    - Run steps:
-    
-
-- ITER-transformers-for-tokamak-timeseries
-    - Description:
-    - Run steps:
-    
-
-- ITER-data-science-challenges
-    - Description:
-    - Run steps:
-    
-
-- ITER-pendulum-physics-autoencoder
-    - Description:
-    - Run steps:
+#### Content:
+This code isn't directly linked to the main project but was useful to get started.
     
 
 
+### ITER-pendulum-physics-autoencoder
+#### Description:
+This repository contains test of various architectures (mainly autoencoders) to learn physical parameters on a simple pendulum dataset. It's a preliminary work to get familiar with physics-informed machine learning.
+
+#### Content:
+In the notebooks, you will find:
+- Data generation and visualization of a simple pendulum system.
+    - Creation of a dataset of pendulum trajectories with varying lengths and initial conditions.
+    - Creation of pendulum trajectories from simple, double and damped and nondamped pendulums.
+- Implementation of autoencoder architectures to learn latent representations.
+    - Hamiltonian Neural Networks (HNN)
+    - invertible Autoencoders with normalizing flows
+    - latent ODE autoencoders
+    - Physics-informed autoencoders
+
+
+
+### ITER-magnetics-diagnostic-analysis
+#### Description:
+This repository corresponds to the beginning of the main project, exploring magnetics diagnostics data from tokamaks and trying to implement MSCRED, SciNet, Iterative VAE architectures.
+
+#### Content:
+In the `\notebooks` folder, you will find:
+- An exploration subfolder with the metadata opening and visualization of the magnetics diagnostics data from MAST tokamak.
+- An experiment subfolder with various experiments on:
+    - Test and implementation of MSCRED architecture for anomaly detection on magnetics diagnostics data.
+    - Implementation of Iterative VAE architecture for anomaly detection on magnetics diagnostics data.
+    - Implementation of SciNet architecture for learning physical parameters from pendulum data.
+    - EFIT data loading and visualization.
+    - Trend-seasonality decomposition of magnetics diagnostics data using STL decomposition. Beginning of study.
+
+In the `\src\magnetics_diagnostic_analysis` folder, you will find:
+- Data loading and preprocessing scripts for magnetics diagnostics data from the FAIT-MAST database.
+- Machine learning tools and utilities for model training and evaluation.
+- The main implementation of the MSCRED architecture.
+- The main implementation of the Iterative VAE architecture.
+- The main implementation of the SciNet architecture. 
+
+In each submodules, find:
+    - `settings_*****.py`: contains all the hyperparameters and training settings.
+    - `train_*****.py`: contains the dataloader creation and the main training loop.
+    - `\utils`: contains utility functions for data processing, model evaluation, and visualization.
+    - `\models`: contains the model architectures and related components.
+
+
+
+### ITER-physical-parameters-with-SciNet
+#### Description:
+This repository aims to leverage the SciNet architecture to predict physical parameters from the processed diagnostic data (magnetics + pendulum). It's an extension of the previous work on SciNet to test more possibilities.
+
+#### Content:
+The `\notebooks` folder contains:
+- Data exploration and visualization
+- The useful file is `synthetic_forced_pendulum_scinet_ipynb`: begining of SciNet implementation on forced pendulum data and quick tests of dqtq creation function.
+
+The `\src\physical_parameters_SciNet` contains:
+- `\data_downloading`: Data loading and preprocessing scripts for magnetics diagnostics data from the FAIT-MAST database. Possible to choose between variable time-length sequences or fixed ones.
+- `\ml_tools`: Machine learning tools and utilities for model training and evaluation.
+- `\model`: The main implementation of the SciNet architecture adapted for the magnetics diagnostics data.
+- `\utils`: Utility functions for data processing, model training, model evaluation, and visualization.
+- `\model_instances`: Specific instances of the SciNet model for different experiments. There are organised by index like `nX_setting_***.py` and `nX_train_***.py`.
+
+
+    
+
+### ITER-transformers-for-tokamak-timeseries
+#### Description:
+
+This repository explores transformer architectures for synthetic pendulum + tokamak timeseries data, with some experiments on masked modeling and forecasting (mainly pendulum). I've been interested in the PatchTST architecture and the TimesFM architecture form the Huggingface transformers package ([TimesFM](https://huggingface.co/google/timesfm-2.5-200m-pytorch)).
+
+#### Content:
+
+In the `\notebooks` folder, you will find:
+- Visualisation of the transformer architecture and components.
+- Test of pretrained TimesFM model on synthetic data.
+- Test of various input/ouput sizes for eqch pytorch modules to understand the architecture.
+
+In the `\src\transformers_for_timeseries` folder, you will find:
+- `\data_loading`: Synthetic pendulum data generation. For MAST data loading, please refer to the other repositories and copy-paste the data files.
+- `\ml_tools`: Machine learning tools and utilities for model training and evaluation.
+- `\model`: The main implementation of the SciNet architecture adapted with the TimesFM in the encoder as a new feature extractor.
+- `\utils`: Utility functions for data processing, model training, model evaluation, and visualization
+- `\config_and_scripts`: Settings with hyperparameters and training params.
+    
+
+### ITER-autoencoder-for-labelling
+#### Description:
+
+This last repository contains the GUI tool developed with FastAPI to label timeseries data using an autoencoder for anomaly detection.
+
+#### Content:
+
+It's easy to use. After setting up the environment, just run:
+```bash
+make run
+```
+You will be able to:
+- Load or create a dataset of timeseries data (under the format explainedin the README).
+- Visualize the raw timeseries data.
+- Train an autoencoder model to reconstruct the timeseries data.
+- Visualize the reconstruction error to identify potential anomalies.
+- Manually label the timeseries data as normal or anomalous using the GUI by circling the anomalous parts. The output labels will be downloaded in a CSV file.
+
+For a new improvement, it would be interesting to add the possibility to load directly a latent representation from any model without retraining an autoencoder.
+
+The directory `\notebooks` contains a script to build the `.npz` dataset from the Xarray datasets used in the other repositories, for any chosen variable-channels.
+
+    
+### Nota bene
+In each repository, further detailed instructions on how to run the code and reproduce the results are provided in the respective README files.
+
+
+## 5. Other information
+### Cluster usage
+I've used the ITER cluster for training some models, especially for the SciNet experiments. The used partition was titan (8 GPU available), and you can submit jobs using SLURM scripts.
+
+It's also possible to use titan partition interactively with the command:
+```bash
+srun --partition=titan --gres=gpu:8 --cpus-per-task=4 --mem=16G --time=02:00:00 --pty bash
+```
 
 
 
 
-## 5. Further ideas and improvements
+## 6. Further ideas and improvements
 
 This work can be extended and improved in many ways. Here are some ideas for further development:
 
@@ -178,20 +275,20 @@ This work can be extended and improved in many ways. Here are some ideas for fur
 
 
 
-## 6. License
+## 7. License
 
 This project is licensed under licenses specified in each repository.
 
 Code can be freely used with attribution to the author.
 
-## 7. Author
+## 8. Author
 
 **Louis Brusset**
 - Email: [louis.brusset@etu.minesparis.psl.eu](mailto:louis.brusset@etu.minesparis.psl.eu)
 - Organization (may 2025 - nov 2025): ITER Organization (IO)
 - Institution (sept 2023 - sept 2027): École Nationale Supérieure des Mines de Paris
 
-## 8. Acknowledgments
+## 9. Acknowledgments
 
 - ITER Organization for providing the internship opportunity
 - Simon McIntosh and the Plasma Modeling & Analysis section for supervision and guidance

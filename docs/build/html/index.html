@@ -58,15 +58,52 @@
 </li>
 </ul>
 </li>
-<li><a class="reference internal" href="#use-by-repository-and-content">4. Use by repository and content</a></li>
-<li><a class="reference internal" href="#further-ideas-and-improvements">5. Further ideas and improvements</a><ul>
+<li><a class="reference internal" href="#use-by-repository-and-content">4. Use by repository and content</a><ul>
+<li><a class="reference internal" href="#iter-data-science-challenges">ITER-data-science-challenges</a><ul>
+<li><a class="reference internal" href="#description">Description:</a></li>
+<li><a class="reference internal" href="#content">Content:</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#iter-pendulum-physics-autoencoder">ITER-pendulum-physics-autoencoder</a><ul>
+<li><a class="reference internal" href="#id1">Description:</a></li>
+<li><a class="reference internal" href="#id2">Content:</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#iter-magnetics-diagnostic-analysis">ITER-magnetics-diagnostic-analysis</a><ul>
+<li><a class="reference internal" href="#id3">Description:</a></li>
+<li><a class="reference internal" href="#id4">Content:</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#iter-physical-parameters-with-scinet">ITER-physical-parameters-with-SciNet</a><ul>
+<li><a class="reference internal" href="#id5">Description:</a></li>
+<li><a class="reference internal" href="#id6">Content:</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#iter-transformers-for-tokamak-timeseries">ITER-transformers-for-tokamak-timeseries</a><ul>
+<li><a class="reference internal" href="#id7">Description:</a></li>
+<li><a class="reference internal" href="#id8">Content:</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#iter-autoencoder-for-labelling">ITER-autoencoder-for-labelling</a><ul>
+<li><a class="reference internal" href="#id9">Description:</a></li>
+<li><a class="reference internal" href="#id10">Content:</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#nota-bene">Nota bene</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#other-information">5. Other information</a><ul>
+<li><a class="reference internal" href="#cluster-usage">Cluster usage</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#further-ideas-and-improvements">6. Further ideas and improvements</a><ul>
 <li><a class="reference internal" href="#short-term-improvements">Short-term improvements:</a></li>
 <li><a class="reference internal" href="#long-term-research-directions">Long-term research directions:</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#license">6. License</a></li>
-<li><a class="reference internal" href="#author">7. Author</a></li>
-<li><a class="reference internal" href="#acknowledgments">8. Acknowledgments</a></li>
+<li><a class="reference internal" href="#license">7. License</a></li>
+<li><a class="reference internal" href="#author">8. Author</a></li>
+<li><a class="reference internal" href="#acknowledgments">9. Acknowledgments</a></li>
 </ul>
 </li>
 </ul>
@@ -104,6 +141,7 @@
 <p>This work was carried out during a six-month internship in the Plasma Modeling &amp; Analysis section at ITER between May 19, 2025, and November 14, 2025.
 The goal was to open up avenues and ideas for restoring the physical parameters of a complex system using machine learning algorithms.</p>
 <p>To do this, here is a presentation of the implemented code with instructions on how to use it and comments on its meaning and potential for improvement.</p>
+<p>Thanks to this document, you will be able to understand the organization of the code, how to set up the environment, and how to run the experiments. To complete this, here is a link to download big Xarray Datasets used in the experiments: <a class="reference external" href="https://www.swisstransfer.com/d/a38f5b7e-d2c8-4fe6-8c1b-eb45ec8b55d3">SwissTransfer Link</a> (available until 14/12/2025). But it’s of course possible to regenerate the datasets using the provided code.</p>
 </section>
 <section id="table-of-contents">
 <h2>2. Table of contents<a class="headerlink" href="#table-of-contents" title="Link to this heading"></a></h2>
@@ -112,6 +150,7 @@ The goal was to open up avenues and ideas for restoring the physical parameters 
 <li><p><a class="reference internal" href="#table-of-contents"><span class="xref myst">Table of contents</span></a></p></li>
 <li><p><a class="reference internal" href="#overview-of-how-it-works"><span class="xref myst">Overview of how it works</span></a></p></li>
 <li><p><a class="reference internal" href="#use-by-repository-and-content"><span class="xref myst">Use by repository and content</span></a></p></li>
+<li><p><a class="reference internal" href="#other-information"><span class="xref myst">Other information</span></a></p></li>
 <li><p><a class="reference internal" href="#further-ideas-and-improvements"><span class="xref myst">Further ideas and improvements</span></a></p></li>
 <li><p><a class="reference internal" href="#license"><span class="xref myst">License</span></a></p></li>
 <li><p><a class="reference internal" href="#author"><span class="xref myst">Author</span></a></p></li>
@@ -213,47 +252,169 @@ git<span class="w"> </span>clone<span class="w"> </span>&lt;repository_url&gt;
 </section>
 <section id="use-by-repository-and-content">
 <h2>4. Use by repository and content<a class="headerlink" href="#use-by-repository-and-content" title="Link to this heading"></a></h2>
+<section id="iter-data-science-challenges">
+<h3>ITER-data-science-challenges<a class="headerlink" href="#iter-data-science-challenges" title="Link to this heading"></a></h3>
+<section id="description">
+<h4>Description:<a class="headerlink" href="#description" title="Link to this heading"></a></h4>
+<p>This repository contains code for various data science challenges from this repository: https://github.com/Simon-McIntosh/data-science-challenges</p>
+</section>
+<section id="content">
+<h4>Content:<a class="headerlink" href="#content" title="Link to this heading"></a></h4>
+<p>This code isn’t directly linked to the main project but was useful to get started.</p>
+</section>
+</section>
+<section id="iter-pendulum-physics-autoencoder">
+<h3>ITER-pendulum-physics-autoencoder<a class="headerlink" href="#iter-pendulum-physics-autoencoder" title="Link to this heading"></a></h3>
+<section id="id1">
+<h4>Description:<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<p>This repository contains test of various architectures (mainly autoencoders) to learn physical parameters on a simple pendulum dataset. It’s a preliminary work to get familiar with physics-informed machine learning.</p>
+</section>
+<section id="id2">
+<h4>Content:<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
+<p>In the notebooks, you will find:</p>
 <ul class="simple">
-<li><p>ITER-autoencoder-for-labelling</p>
+<li><p>Data generation and visualization of a simple pendulum system.</p>
 <ul>
-<li><p>Description:</p></li>
-<li><p>Run steps:</p></li>
+<li><p>Creation of a dataset of pendulum trajectories with varying lengths and initial conditions.</p></li>
+<li><p>Creation of pendulum trajectories from simple, double and damped and nondamped pendulums.</p></li>
 </ul>
 </li>
-<li><p>ITER-magnetics-diagnostic-analysis</p>
+<li><p>Implementation of autoencoder architectures to learn latent representations.</p>
 <ul>
-<li><p>Description:</p></li>
-<li><p>Run steps:</p></li>
-</ul>
-</li>
-<li><p>ITER-physical-parameters-with-SciNet</p>
-<ul>
-<li><p>Description:</p></li>
-<li><p>Run steps:</p></li>
-</ul>
-</li>
-<li><p>ITER-transformers-for-tokamak-timeseries</p>
-<ul>
-<li><p>Description:</p></li>
-<li><p>Run steps:</p></li>
-</ul>
-</li>
-<li><p>ITER-data-science-challenges</p>
-<ul>
-<li><p>Description:</p></li>
-<li><p>Run steps:</p></li>
-</ul>
-</li>
-<li><p>ITER-pendulum-physics-autoencoder</p>
-<ul>
-<li><p>Description:</p></li>
-<li><p>Run steps:</p></li>
+<li><p>Hamiltonian Neural Networks (HNN)</p></li>
+<li><p>invertible Autoencoders with normalizing flows</p></li>
+<li><p>latent ODE autoencoders</p></li>
+<li><p>Physics-informed autoencoders</p></li>
 </ul>
 </li>
 </ul>
 </section>
+</section>
+<section id="iter-magnetics-diagnostic-analysis">
+<h3>ITER-magnetics-diagnostic-analysis<a class="headerlink" href="#iter-magnetics-diagnostic-analysis" title="Link to this heading"></a></h3>
+<section id="id3">
+<h4>Description:<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<p>This repository corresponds to the beginning of the main project, exploring magnetics diagnostics data from tokamaks and trying to implement MSCRED, SciNet, Iterative VAE architectures.</p>
+</section>
+<section id="id4">
+<h4>Content:<a class="headerlink" href="#id4" title="Link to this heading"></a></h4>
+<p>In the <code class="docutils literal notranslate"><span class="pre">\notebooks</span></code> folder, you will find:</p>
+<ul class="simple">
+<li><p>An exploration subfolder with the metadata opening and visualization of the magnetics diagnostics data from MAST tokamak.</p></li>
+<li><p>An experiment subfolder with various experiments on:</p>
+<ul>
+<li><p>Test and implementation of MSCRED architecture for anomaly detection on magnetics diagnostics data.</p></li>
+<li><p>Implementation of Iterative VAE architecture for anomaly detection on magnetics diagnostics data.</p></li>
+<li><p>Implementation of SciNet architecture for learning physical parameters from pendulum data.</p></li>
+<li><p>EFIT data loading and visualization.</p></li>
+<li><p>Trend-seasonality decomposition of magnetics diagnostics data using STL decomposition. Beginning of study.</p></li>
+</ul>
+</li>
+</ul>
+<p>In the <code class="docutils literal notranslate"><span class="pre">\src\magnetics_diagnostic_analysis</span></code> folder, you will find:</p>
+<ul class="simple">
+<li><p>Data loading and preprocessing scripts for magnetics diagnostics data from the FAIT-MAST database.</p></li>
+<li><p>Machine learning tools and utilities for model training and evaluation.</p></li>
+<li><p>The main implementation of the MSCRED architecture.</p></li>
+<li><p>The main implementation of the Iterative VAE architecture.</p></li>
+<li><p>The main implementation of the SciNet architecture.</p></li>
+</ul>
+<p>In each submodules, find:
+- <code class="docutils literal notranslate"><span class="pre">settings_*****.py</span></code>: contains all the hyperparameters and training settings.
+- <code class="docutils literal notranslate"><span class="pre">train_*****.py</span></code>: contains the dataloader creation and the main training loop.
+- <code class="docutils literal notranslate"><span class="pre">\utils</span></code>: contains utility functions for data processing, model evaluation, and visualization.
+- <code class="docutils literal notranslate"><span class="pre">\models</span></code>: contains the model architectures and related components.</p>
+</section>
+</section>
+<section id="iter-physical-parameters-with-scinet">
+<h3>ITER-physical-parameters-with-SciNet<a class="headerlink" href="#iter-physical-parameters-with-scinet" title="Link to this heading"></a></h3>
+<section id="id5">
+<h4>Description:<a class="headerlink" href="#id5" title="Link to this heading"></a></h4>
+<p>This repository aims to leverage the SciNet architecture to predict physical parameters from the processed diagnostic data (magnetics + pendulum). It’s an extension of the previous work on SciNet to test more possibilities.</p>
+</section>
+<section id="id6">
+<h4>Content:<a class="headerlink" href="#id6" title="Link to this heading"></a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">\notebooks</span></code> folder contains:</p>
+<ul class="simple">
+<li><p>Data exploration and visualization</p></li>
+<li><p>The useful file is <code class="docutils literal notranslate"><span class="pre">synthetic_forced_pendulum_scinet_ipynb</span></code>: begining of SciNet implementation on forced pendulum data and quick tests of dqtq creation function.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">\src\physical_parameters_SciNet</span></code> contains:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">\data_downloading</span></code>: Data loading and preprocessing scripts for magnetics diagnostics data from the FAIT-MAST database. Possible to choose between variable time-length sequences or fixed ones.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">\ml_tools</span></code>: Machine learning tools and utilities for model training and evaluation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">\model</span></code>: The main implementation of the SciNet architecture adapted for the magnetics diagnostics data.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">\utils</span></code>: Utility functions for data processing, model training, model evaluation, and visualization.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">\model_instances</span></code>: Specific instances of the SciNet model for different experiments. There are organised by index like <code class="docutils literal notranslate"><span class="pre">nX_setting_***.py</span></code> and <code class="docutils literal notranslate"><span class="pre">nX_train_***.py</span></code>.</p></li>
+</ul>
+</section>
+</section>
+<section id="iter-transformers-for-tokamak-timeseries">
+<h3>ITER-transformers-for-tokamak-timeseries<a class="headerlink" href="#iter-transformers-for-tokamak-timeseries" title="Link to this heading"></a></h3>
+<section id="id7">
+<h4>Description:<a class="headerlink" href="#id7" title="Link to this heading"></a></h4>
+<p>This repository explores transformer architectures for synthetic pendulum + tokamak timeseries data, with some experiments on masked modeling and forecasting (mainly pendulum). I’ve been interested in the PatchTST architecture and the TimesFM architecture form the Huggingface transformers package (<a class="reference external" href="https://huggingface.co/google/timesfm-2.5-200m-pytorch">TimesFM</a>).</p>
+</section>
+<section id="id8">
+<h4>Content:<a class="headerlink" href="#id8" title="Link to this heading"></a></h4>
+<p>In the <code class="docutils literal notranslate"><span class="pre">\notebooks</span></code> folder, you will find:</p>
+<ul class="simple">
+<li><p>Visualisation of the transformer architecture and components.</p></li>
+<li><p>Test of pretrained TimesFM model on synthetic data.</p></li>
+<li><p>Test of various input/ouput sizes for eqch pytorch modules to understand the architecture.</p></li>
+</ul>
+<p>In the <code class="docutils literal notranslate"><span class="pre">\src\transformers_for_timeseries</span></code> folder, you will find:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">\data_loading</span></code>: Synthetic pendulum data generation. For MAST data loading, please refer to the other repositories and copy-paste the data files.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">\ml_tools</span></code>: Machine learning tools and utilities for model training and evaluation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">\model</span></code>: The main implementation of the SciNet architecture adapted with the TimesFM in the encoder as a new feature extractor.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">\utils</span></code>: Utility functions for data processing, model training, model evaluation, and visualization</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">\config_and_scripts</span></code>: Settings with hyperparameters and training params.</p></li>
+</ul>
+</section>
+</section>
+<section id="iter-autoencoder-for-labelling">
+<h3>ITER-autoencoder-for-labelling<a class="headerlink" href="#iter-autoencoder-for-labelling" title="Link to this heading"></a></h3>
+<section id="id9">
+<h4>Description:<a class="headerlink" href="#id9" title="Link to this heading"></a></h4>
+<p>This last repository contains the GUI tool developed with FastAPI to label timeseries data using an autoencoder for anomaly detection.</p>
+</section>
+<section id="id10">
+<h4>Content:<a class="headerlink" href="#id10" title="Link to this heading"></a></h4>
+<p>It’s easy to use. After setting up the environment, just run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>run
+</pre></div>
+</div>
+<p>You will be able to:</p>
+<ul class="simple">
+<li><p>Load or create a dataset of timeseries data (under the format explainedin the README).</p></li>
+<li><p>Visualize the raw timeseries data.</p></li>
+<li><p>Train an autoencoder model to reconstruct the timeseries data.</p></li>
+<li><p>Visualize the reconstruction error to identify potential anomalies.</p></li>
+<li><p>Manually label the timeseries data as normal or anomalous using the GUI by circling the anomalous parts. The output labels will be downloaded in a CSV file.</p></li>
+</ul>
+<p>For a new improvement, it would be interesting to add the possibility to load directly a latent representation from any model without retraining an autoencoder.</p>
+<p>The directory <code class="docutils literal notranslate"><span class="pre">\notebooks</span></code> contains a script to build the <code class="docutils literal notranslate"><span class="pre">.npz</span></code> dataset from the Xarray datasets used in the other repositories, for any chosen variable-channels.</p>
+</section>
+</section>
+<section id="nota-bene">
+<h3>Nota bene<a class="headerlink" href="#nota-bene" title="Link to this heading"></a></h3>
+<p>In each repository, further detailed instructions on how to run the code and reproduce the results are provided in the respective README files.</p>
+</section>
+</section>
+<section id="other-information">
+<h2>5. Other information<a class="headerlink" href="#other-information" title="Link to this heading"></a></h2>
+<section id="cluster-usage">
+<h3>Cluster usage<a class="headerlink" href="#cluster-usage" title="Link to this heading"></a></h3>
+<p>I’ve used the ITER cluster for training some models, especially for the SciNet experiments. The used partition was titan (8 GPU available), and you can submit jobs using SLURM scripts.</p>
+<p>It’s also possible to use titan partition interactively with the command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>srun<span class="w"> </span>--partition<span class="o">=</span>titan<span class="w"> </span>--gres<span class="o">=</span>gpu:8<span class="w"> </span>--cpus-per-task<span class="o">=</span><span class="m">4</span><span class="w"> </span>--mem<span class="o">=</span>16G<span class="w"> </span>--time<span class="o">=</span><span class="m">02</span>:00:00<span class="w"> </span>--pty<span class="w"> </span>bash
+</pre></div>
+</div>
+</section>
+</section>
 <section id="further-ideas-and-improvements">
-<h2>5. Further ideas and improvements<a class="headerlink" href="#further-ideas-and-improvements" title="Link to this heading"></a></h2>
+<h2>6. Further ideas and improvements<a class="headerlink" href="#further-ideas-and-improvements" title="Link to this heading"></a></h2>
 <p>This work can be extended and improved in many ways. Here are some ideas for further development:</p>
 <section id="short-term-improvements">
 <h3>Short-term improvements:<a class="headerlink" href="#short-term-improvements" title="Link to this heading"></a></h3>
@@ -271,12 +432,12 @@ git<span class="w"> </span>clone<span class="w"> </span>&lt;repository_url&gt;
 </section>
 </section>
 <section id="license">
-<h2>6. License<a class="headerlink" href="#license" title="Link to this heading"></a></h2>
+<h2>7. License<a class="headerlink" href="#license" title="Link to this heading"></a></h2>
 <p>This project is licensed under licenses specified in each repository.</p>
 <p>Code can be freely used with attribution to the author.</p>
 </section>
 <section id="author">
-<h2>7. Author<a class="headerlink" href="#author" title="Link to this heading"></a></h2>
+<h2>8. Author<a class="headerlink" href="#author" title="Link to this heading"></a></h2>
 <p><strong>Louis Brusset</strong></p>
 <ul class="simple">
 <li><p>Email: <a class="reference external" href="mailto:louis&#46;brusset&#37;&#52;&#48;etu&#46;minesparis&#46;psl&#46;eu">louis<span>&#46;</span>brusset<span>&#64;</span>etu<span>&#46;</span>minesparis<span>&#46;</span>psl<span>&#46;</span>eu</a></p></li>
@@ -285,7 +446,7 @@ git<span class="w"> </span>clone<span class="w"> </span>&lt;repository_url&gt;
 </ul>
 </section>
 <section id="acknowledgments">
-<h2>8. Acknowledgments<a class="headerlink" href="#acknowledgments" title="Link to this heading"></a></h2>
+<h2>9. Acknowledgments<a class="headerlink" href="#acknowledgments" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>ITER Organization for providing the internship opportunity</p></li>
 <li><p>Simon McIntosh and the Plasma Modeling &amp; Analysis section for supervision and guidance</p></li>
